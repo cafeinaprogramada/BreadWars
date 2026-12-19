@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>BreadWars • Ilhas Sakura</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game">
+      <canvas id="world" width="1440" height="810"></canvas>
+      <canvas id="effects" width="1440" height="810"></canvas>
+      <section id="lobby">
+        <header id="logo" aria-label="BreadWars">
+          <div class="speed"></div>
+          <div id="word"><span data-text="Bread">Bread</span><span data-text="Wars">Wars</span></div>
+          <b id="ribbon">★　 DUELO NAS NUVENS 　★</b>
+        </header>
+        <div id="setup">
+          <section class="panel" id="team">
+            <div class="heading">
+              <i data-icon="flag"></i>
+              <h1>Sua equipe</h1>
+              <div id="sizes" class="choices" aria-label="Tamanho das equipes"></div>
+            </div>
+            <div id="roster"></div>
+            <div class="foot">
+              <i data-icon="swap"></i>Use as setas para trocar a ordem
+              <button id="shuffle"><i data-icon="dice"></i> Aleatório</button>
+            </div>
+          </section>
+          <section class="panel" id="match">
+            <div class="heading">
+              <i data-icon="swords"></i>
+              <h2>Batalha solo</h2>
+            </div>
+            <div id="arena">
+              <canvas id="mini" width="390" height="155"></canvas
+              ><span><i data-icon="pin"></i>Ilhas Sakura</span>
+            </div>
+            <h3>Dificuldade dos bots</h3>
+            <div class="choices" id="levels"></div>
+            <button id="start" class="gold">Batalhar <i data-icon="play"></i></button>
+          </section>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <div id="score">
+          <div class="side" id="blue"></div>
+          <div id="turn"></div>
+          <div class="side" id="red"></div>
+        </div>
+        <div id="wind"></div>
+        <div id="banner" role="status"></div>
+        <div id="deck">
+          <div id="unit">
+            <canvas width="160" height="160" id="face"></canvas>
+            <div>
+              <strong id="who"></strong><small id="moveText"></small>
+              <div class="meter"><b id="moveBar"></b></div>
+            </div>
+          </div>
+          <div id="weapons"></div>
+          <div id="precision">
+            <div id="numbers"></div>
+            <div class="meter"><b id="chargeBar"></b></div>
+            <div id="options"><button id="arc"></button><button id="fuse"></button></div>
+            <div id="explain"></div>
+          </div>
+          <button id="fire" class="gold"></button>
+        </div>
+        <div id="keys">
+          <b>A D</b> Mover　 <b>W</b> Pular　 <b>Q</b> Virar　 <b>Mouse</b> Mirar　
+          <b>Direito</b> Fixar　 <b>↑ ↓</b> Ângulo　 <b>← →</b> Força　 <b>Espaço</b> Atacar　
+          <b>Esc</b> Pausa
+        </div>
+        <div id="touch">
+          <button data-key="KeyA">◀</button><button data-key="KeyD">▶</button
+          ><button data-key="KeyW">▲</button>
+        </div>
+      </section>
+      <nav>
+        <button id="sound" title="Som" aria-label="Som"></button>
+        <button id="help" aria-label="Como jogar" title="Como jogar" data-icon="help"></button>
+        <button id="full" aria-label="Tela cheia" title="Tela cheia" data-icon="full"></button>
+        <button hidden id="pause" title="Pausar" aria-label="Pausar" data-icon="pause"></button>
+      </nav>
+      <dialog id="modal"></dialog>
+    </main>
+    <script src="vendor/pixi.min.js"></script>
+    <script src="src/game.js"></script>
+    <script src="src/art.js"></script>
+    <script src="src/effects.js"></script>
+    <script src="src/render.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
